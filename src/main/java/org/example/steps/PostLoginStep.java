@@ -3,13 +3,17 @@ package org.example.steps;
 import io.cucumber.datatable.DataTable;
 import io.cucumber.java.en.*;
 import org.example.models.loginmld.LoginResponseModel;
+import org.example.models.loginmld.response.Response_Meta;
+import org.example.models.loginmld.response._metaCta._MetaCta;
 import org.example.services.LoginService;
-import org.example.utils.HttpHeaderKeys;
-import org.example.utils.HttpHeaderValues;
-import org.example.utils.ResponseValidator;
+import org.example.utils.constants.HttpHeaderRequestConstant;
+import org.example.utils.constants.HttpHeaderValueConstant;
 import org.example.utils.TestContext;
+import org.example.utils.constants.LoginResponseConstant;
+import org.junit.Assert;
 
 import static org.hamcrest.core.StringContains.containsString;
+import static org.junit.Assert.assertNotNull;
 
 public class PostLoginStep {
     TestContext context;
@@ -30,18 +34,58 @@ public class PostLoginStep {
         context.setResponse(LoginService.setLoginDataTableDetail(table).extract().response());
     }
 
-    @Then("the response login model should be valid")
-    public void theResponseLoginModelShouldBeValid() {
-        LoginResponseModel model=context.getResponse().as(LoginResponseModel.class);
-        ResponseValidator.validateLoginResponseModel(model);
-    }
-
     @Then("the response login headers should be valid")
     public void theResponseLoginHeadersShouldBeValid() {
         context.getResponse()
                 .then()
-                .header(HttpHeaderKeys.CONTENT_TYPE, containsString(HttpHeaderValues.CONTENT_TYPE_VALUE))
-                .header(HttpHeaderKeys.SERVER,HttpHeaderValues.SERVER_VALUE)
-                .header(HttpHeaderKeys.X_CONTENT_TYPE_OPTIONS,HttpHeaderValues.X_CONTENT_TYPE_OPTIONS_VALUE);
+                .header(HttpHeaderRequestConstant.CONTENT_TYPE, containsString(HttpHeaderValueConstant.CONTENT_TYPE_VALUE))
+                .header(HttpHeaderRequestConstant.SERVER, HttpHeaderValueConstant.SERVER_VALUE)
+                .header(HttpHeaderRequestConstant.X_CONTENT_TYPE_OPTIONS, HttpHeaderValueConstant.X_CONTENT_TYPE_OPTIONS_VALUE);
     }
+
+    @Then("the response login detail should be valid")
+    public void theResponseLoginDetailShouldBeValid() {
+        LoginResponseModel responseModel=context.getResponse().as(LoginResponseModel.class);
+        Response_Meta meta=responseModel.get_meta();
+        _MetaCta cta=meta.getCta();
+
+        Assert.assertEquals(LoginResponseConstant.LOGIN_TOKEN_VALUE,responseModel.getToken());
+
+        Assert.assertEquals(LoginResponseConstant.LOGIN_META_POWERED_BY_VALUE,meta.getPowered_by());
+        Assert.assertEquals(LoginResponseConstant.LOGIN_META_DOCS_URL_VALUE,meta.getDocs_url());
+        Assert.assertEquals(LoginResponseConstant.LOGIN_META_UPGRADE_URL_VALUE,meta.getUpgrade_url());
+        Assert.assertEquals(LoginResponseConstant.LOGIN_META_EXAMPLE_URL_VALUE,meta.getExample_url());
+        Assert.assertEquals(LoginResponseConstant.LOGIN_META_VARIANT_VALUE,meta.getVariant());
+        Assert.assertEquals(LoginResponseConstant.LOGIN_META_MESSAGE_VALUE,meta.getMessage());
+        Assert.assertEquals(LoginResponseConstant.LOGIN_META_CONTEXT_VALUE,meta.getContext());
+
+        Assert.assertEquals(LoginResponseConstant.LOGIN_META_CTA_LABEL_VALUE,cta.getLabel());
+        Assert.assertEquals(LoginResponseConstant.LOGIN_META_CTA_URL_VALUE,cta.getUrl());
+    }
+    @Then("the response login model should be valid")
+    public void theResponseLoginModelShouldBeValid() {
+        LoginResponseModel model=context.getResponse().as(LoginResponseModel.class);
+        assertNotNull(model);
+        verifyLoginResponse(model);
+        verifyLogin_MetaResponse(model);
+    }
+    private static void verifyLoginResponse(LoginResponseModel model){
+        assertNotNull(model.getToken());
+        assertNotNull(model.get_meta());
+    }
+
+    private static void verifyLogin_MetaResponse(LoginResponseModel model){
+        assertNotNull(model.get_meta().getPowered_by());
+        assertNotNull(model.get_meta().getDocs_url());
+        assertNotNull(model.get_meta().getUpgrade_url());
+        assertNotNull(model.get_meta().getExample_url());
+        assertNotNull(model.get_meta().getVariant());
+        assertNotNull(model.get_meta().getMessage());
+        assertNotNull(model.get_meta().getCta());
+        assertNotNull(model.get_meta().getContext());
+
+        assertNotNull(model.get_meta().getCta().getLabel());
+        assertNotNull(model.get_meta().getCta().getUrl());
+    }
+
 }
