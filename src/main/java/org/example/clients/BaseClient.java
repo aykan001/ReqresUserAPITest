@@ -6,8 +6,8 @@ import io.restassured.http.ContentType;
 import io.restassured.response.Response;
 import io.restassured.specification.RequestSpecification;
 import org.example.endpoints.BaseEndpoints;
-import org.example.utils.HttpHeaderKeys;
-import org.example.utils.HttpHeaderValues;
+import org.example.utils.constants.HttpHeaderRequestConstant;
+import org.example.utils.constants.HttpHeaderValueConstant;
 
 import static io.restassured.RestAssured.*;
 
@@ -17,7 +17,7 @@ public class BaseClient {
         return new RequestSpecBuilder()
                 .setBaseUri(BaseEndpoints.REQRES_ENDPOINT)
                 .setContentType(ContentType.JSON)
-                .addHeader(HttpHeaderKeys.X_API_KEY, HttpHeaderValues.X_API_KEY_VALUE)
+                .addHeader(HttpHeaderRequestConstant.X_API_KEY, HttpHeaderValueConstant.X_API_KEY_VALUE)
                 .build();
     }
 
