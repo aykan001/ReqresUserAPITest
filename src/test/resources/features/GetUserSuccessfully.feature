@@ -1,6 +1,6 @@
 Feature: Positive Get User API Tests
 
-  Scenario Outline:Case-P01 Retrieve user with valid ID
+  Scenario Outline:Case1: Retrieve user with valid ID
     Given a valid user id "<id>" is provided
     When a GET request is sent to the user endpoint
     Then the response status code should be 200
@@ -10,23 +10,25 @@ Feature: Positive Get User API Tests
       | 2  |
       | 3  |
 
-  Scenario:Case-P02 Get user schema validation
+  Scenario:Case2: Get user schema validation
     Given a valid user id "2" is provided
     When a GET request is sent to the user endpoint
     Then the response status code should be 200
     And the response user schema should be valid
 
-  Scenario:Case-P03 Get user headers validation
+  Scenario:Case3: Get user headers validation
     Given a valid user id "2" is provided
     When a GET request is sent to the user endpoint
-    Then the response user headers should be valid
     Then the response status code should be 200
+    Then the response user headers should be valid
 
-  Scenario: Case-P04 Get user model validation
+
+  Scenario: Case4: Get user model validation
     Given a valid user id "2" is provided
     When a GET request is sent to the user endpoint
-    Then the user response model should be valid
     And  the response status code should be 200
+    Then the user response model should be valid
+
 
   Scenario: CASE5: Verify user response by email with id
     Given a valid user id "2" is provided
