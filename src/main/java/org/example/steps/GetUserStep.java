@@ -2,14 +2,15 @@ package org.example.steps;
 
 import io.cucumber.java.en.*;
 import org.example.models.usermdl.UserResponseModel;
+import org.example.models.usermdl.response.ResponseData;
 import org.example.services.UserService;
-import org.example.utils.HttpHeaderKeys;
-import org.example.utils.HttpHeaderValues;
-import org.example.utils.ResponseValidator;
+import org.example.utils.constants.HttpHeaderRequestConstant;
+import org.example.utils.constants.HttpHeaderValueConstant;
 import org.example.utils.TestContext;
-
-
+import org.example.utils.constants.UserResponseConstants;
+import org.junit.Assert;
 import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInClasspath;
+import static org.junit.Assert.assertNotNull;
 
 public class GetUserStep {
 
@@ -18,6 +19,7 @@ public class GetUserStep {
     public GetUserStep(TestContext context) {
         this.context = context;
     }
+
     @Given("a valid user id {string} is provided")
     public void validUserID(String id) {
         context.setUserId(id);
@@ -45,12 +47,12 @@ public class GetUserStep {
     public void theResponseHeadersShouldBeValid() {
         context.getResponse()
                 .then()
-                .header(HttpHeaderKeys.CONTENT_TYPE,
-                        HttpHeaderValues.CONTENT_TYPE_VALUE)
-                .header(HttpHeaderKeys.SERVER,
-                        HttpHeaderValues.SERVER_VALUE)
-                .header(HttpHeaderKeys.X_CONTENT_TYPE_OPTIONS,
-                        HttpHeaderValues.X_CONTENT_TYPE_OPTIONS_VALUE);
+                .header(HttpHeaderRequestConstant.CONTENT_TYPE,
+                        HttpHeaderValueConstant.CONTENT_TYPE_VALUE)
+                .header(HttpHeaderRequestConstant.SERVER,
+                        HttpHeaderValueConstant.SERVER_VALUE)
+                .header(HttpHeaderRequestConstant.X_CONTENT_TYPE_OPTIONS,
+                        HttpHeaderValueConstant.X_CONTENT_TYPE_OPTIONS_VALUE);
     }
 
     @When("a GET request is sent to the wrong user endpoint")
@@ -58,11 +60,55 @@ public class GetUserStep {
         String id = context.getUserId();
         UserService.getWrongUserDetail(id);
     }
+    @Then("verify user response due to user detail")
+    public void verifyUserResponseDueToUserDetail() {
+        int expectedUserId =Integer.parseInt(context.getUserId());
+        UserResponseModel userResponse =context.getResponse().as(UserResponseModel.class);
+        ResponseData userIndex = userResponse.getData();
 
-    @Then("the response user model should be valid")
-    public void theResponseUserModelShouldBeValid() {
-        UserResponseModel model=context.getResponse()
-                .as(UserResponseModel.class);
-        ResponseValidator.validateUserResponseModel(model);
+        Assert.assertEquals(expectedUserId, userIndex.getId());
+        Assert.assertEquals(UserResponseConstants.USER_EMAIL_VALUE, userIndex.getEmail());
+        Assert.assertEquals(UserResponseConstants.USER_FIRST_NAME_VALUE,userIndex.getFirst_name());
+        Assert.assertEquals(UserResponseConstants.USER_LAST_NAME_VALUE,userIndex.getLast_name());
+        Assert.assertEquals(UserResponseConstants.USER_AVATAR_VALUE,userIndex.getAvatar());
     }
+    @Then("the user response model should be valid")
+    public void theUserResponseModelShouldBeValid() {
+        UserResponseModel model=context.getResponse().as(UserResponseModel.class);
+        assertNotNull(model);
+
+        verifyUserData(model);
+        verifyUserSupport(model);
+        verifyUser_Meta(model);
+    }
+
+    private static void verifyUserData(UserResponseModel model){
+        assertNotNull(model.getData());
+        assertNotNull(model.getData().getId());
+        assertNotNull(model.getData().getEmail());
+        assertNotNull(model.getData().getFirst_name());
+        assertNotNull(model.getData().getLast_name());
+        assertNotNull(model.getData().getAvatar());
+
+    }
+    private static void  verifyUserSupport(UserResponseModel model){
+        assertNotNull(model.getSupport());
+        assertNotNull(model.getSupport().getUrl());
+        assertNotNull(model.getSupport().getText());
+    }
+    private static void verifyUser_Meta(UserResponseModel model){
+        assertNotNull(model.get_meta());
+        assertNotNull(model.get_meta().getPowered_by());
+        assertNotNull(model.get_meta().getDocs_url());
+        assertNotNull(model.get_meta().getUpgrade_url());
+        assertNotNull(model.get_meta().getExample_url());
+        assertNotNull(model.get_meta().getVariant());
+        assertNotNull(model.get_meta().getMessage());
+        assertNotNull(model.get_meta().getCta());
+        assertNotNull(model.get_meta().getContext());
+
+        assertNotNull(model.get_meta().getCta().getLabel());
+        assertNotNull(model.get_meta().getCta().getUrl());
+    }
+
 }
