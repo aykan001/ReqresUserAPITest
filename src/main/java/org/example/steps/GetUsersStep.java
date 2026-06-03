@@ -1,21 +1,18 @@
 package org.example.steps;
 
-import io.cucumber.java.bs.A;
 import io.cucumber.java.en.*;
 import org.example.models.usersmdl.UsersResponseModel;
 import org.example.models.usersmdl.response.ResponseData;
 import org.example.services.UsersService;
-import org.example.utils.constants.HttpHeaderRequestConstant;
-import org.example.utils.constants.HttpHeaderValueConstant;
+import org.example.utils.constants.HttpHeaderRequestConstants;
+import org.example.utils.constants.HttpHeaderValueConstants;
 import org.example.utils.TestContext;
-import org.example.utils.constants.UserResponseConstants;
 import org.example.utils.constants.UsersResponseConstants;
 import org.junit.Assert;
 
 import java.util.List;
 
 import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInClasspath;
-import static org.hamcrest.core.StringContains.containsString;
 import static org.junit.Assert.*;
 import static org.junit.Assert.assertNotNull;
 
@@ -43,9 +40,9 @@ public class GetUsersStep extends BaseSteps {
     public void theResponseUsersHeadersShouldValid() {
         context.getResponse()
                 .then()
-                .header(HttpHeaderRequestConstant.CONTENT_TYPE, HttpHeaderValueConstant.CONTENT_TYPE_VALUE)
-                .header(HttpHeaderRequestConstant.SERVER, HttpHeaderValueConstant.SERVER_VALUE)
-                .header(HttpHeaderRequestConstant.X_CONTENT_TYPE_OPTIONS, HttpHeaderValueConstant.X_CONTENT_TYPE_OPTIONS_VALUE);
+                .header(HttpHeaderRequestConstants.CONTENT_TYPE, HttpHeaderValueConstants.CONTENT_TYPE_VALUE)
+                .header(HttpHeaderRequestConstants.SERVER, HttpHeaderValueConstants.SERVER_VALUE)
+                .header(HttpHeaderRequestConstants.X_CONTENT_TYPE_OPTIONS, HttpHeaderValueConstants.X_CONTENT_TYPE_OPTIONS_VALUE);
     }
 
     @Then("the response get users details should be valid")

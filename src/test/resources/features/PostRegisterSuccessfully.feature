@@ -1,4 +1,4 @@
-Feature: Positive POST Register API Tests
+Feature: Successfully POST Register API Tests
 
   Scenario: Case1: User register
     Given user send register request with "eve.holt@reqres.in" and "pistol"
@@ -21,21 +21,21 @@ Feature: Positive POST Register API Tests
 
   Scenario:Case4: The register response schema validation
     Given user send register request with "eve.holt@reqres.in" and "pistol"
-    And the response status code should be 200
-    Then the response register schema should be valid
+    Then the response status code should be 200
+    And the response register schema should be valid
 
   Scenario: Case5: The register response model validation
     Given user send register request with "eve.holt@reqres.in" and "pistol"
-    And the response status code should be 200
-    Then the response register model should be valid
+    Then the response status code should be 200
+    And the response register model should be valid
 
   Scenario: Case6: Successfully register header validation
     Given user send register request with "eve.holt@reqres.in" and "pistol"
-    And the response status code should be 200
-    Then the response register headers should be valid
+    Then the response status code should be 200
+    And the response register headers should be valid
 
 
   Scenario: Case7: Successfully response register detail validation
     Given user send register request with "eve.holt@reqres.in" and "pistol"
-    And the response status code should be 200
-    Then the response register detail should be valid
+    Then the response status code should be 200
+    And the response register detail should be valid

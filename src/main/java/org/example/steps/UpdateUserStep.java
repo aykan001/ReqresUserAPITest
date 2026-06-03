@@ -4,8 +4,8 @@ import io.cucumber.datatable.DataTable;
 import io.cucumber.java.en.*;
 import org.example.models.updateUsermdl.UpdateUserResponseModel;
 import org.example.services.UserService;
-import org.example.utils.constants.HttpHeaderRequestConstant;
-import org.example.utils.constants.HttpHeaderValueConstant;
+import org.example.utils.constants.HttpHeaderRequestConstants;
+import org.example.utils.constants.HttpHeaderValueConstants;
 import org.example.utils.TestContext;
 import org.example.utils.constants.UpdateUserResponseConstant;
 import org.junit.Assert;
@@ -14,9 +14,11 @@ import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInC
 import static org.hamcrest.core.StringContains.containsString;
 import static org.junit.Assert.assertNotNull;
 
-public class UpdateUserStep {
-    TestContext context;
-    public UpdateUserStep(TestContext context){this.context=context;}
+public class UpdateUserStep extends BaseSteps {
+
+    public UpdateUserStep(TestContext context) {
+        super(context);
+    }
 
     @Given("user sends update request with {string} and {string}")
     public void userSendsUpdateRequestWithAnd(String name, String job) {
@@ -45,9 +47,9 @@ public class UpdateUserStep {
     public void theResponseUpdateUserHeadersShouldBeValid() {
         context.getResponse()
                 .then()
-                .header(HttpHeaderRequestConstant.CONTENT_TYPE, containsString(HttpHeaderValueConstant.CONTENT_TYPE_VALUE))
-                .header(HttpHeaderRequestConstant.SERVER, HttpHeaderValueConstant.SERVER_VALUE)
-                .header(HttpHeaderRequestConstant.X_CONTENT_TYPE_OPTIONS, HttpHeaderValueConstant.X_CONTENT_TYPE_OPTIONS_VALUE);
+                .header(HttpHeaderRequestConstants.CONTENT_TYPE, containsString(HttpHeaderValueConstants.CONTENT_TYPE_VALUE))
+                .header(HttpHeaderRequestConstants.SERVER, HttpHeaderValueConstants.SERVER_VALUE)
+                .header(HttpHeaderRequestConstants.X_CONTENT_TYPE_OPTIONS, HttpHeaderValueConstants.X_CONTENT_TYPE_OPTIONS_VALUE);
     }
     @Then("the response update user detail should be valid")
     public void theResponseUpdateUserDetailShouldBeValid() {

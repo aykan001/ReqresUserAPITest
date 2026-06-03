@@ -1,4 +1,4 @@
-Feature: Positive POST Login API Tests
+Feature: Successfully POST Login API Tests
 
   Scenario: Case1: User login
     Given one user sends login request with "eve.holt@reqres.in" and "pistol"
@@ -21,17 +21,17 @@ Feature: Positive POST Login API Tests
 
   Scenario: Case4: The login response model validation
     Given one user sends login request with "eve.holt@reqres.in" and "pistol"
-    And the response status code should be 200
-    Then the response login model should be valid
+    Then the response status code should be 200
+    And the response login model should be valid
 
 
   Scenario: Case5: Successfully login headers validation
     Given one user sends login request with "eve.holt@reqres.in" and "pistol"
-    And the response status code should be 200
-    Then the response login headers should be valid
+    Then the response status code should be 200
+    And the response login headers should be valid
 
   Scenario:Case7: Successfully response login detail validation
     Given one user sends login request with "eve.holt@reqres.in" and "pistol"
-    And the response status code should be 200
-    Then the response login detail should be valid
+    Then the response status code should be 200
+    And the response login detail should be valid
 

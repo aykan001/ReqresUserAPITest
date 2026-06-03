@@ -4,20 +4,18 @@ import io.cucumber.java.en.*;
 import org.example.models.usermdl.UserResponseModel;
 import org.example.models.usermdl.response.ResponseData;
 import org.example.services.UserService;
-import org.example.utils.constants.HttpHeaderRequestConstant;
-import org.example.utils.constants.HttpHeaderValueConstant;
+import org.example.utils.constants.HttpHeaderRequestConstants;
+import org.example.utils.constants.HttpHeaderValueConstants;
 import org.example.utils.TestContext;
 import org.example.utils.constants.UserResponseConstants;
 import org.junit.Assert;
 import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInClasspath;
 import static org.junit.Assert.assertNotNull;
 
-public class GetUserStep {
-
-    TestContext context;
+public class GetUserStep extends BaseSteps {
 
     public GetUserStep(TestContext context) {
-        this.context = context;
+        super(context);
     }
 
     @Given("a valid user id {string} is provided")
@@ -47,12 +45,12 @@ public class GetUserStep {
     public void theResponseHeadersShouldBeValid() {
         context.getResponse()
                 .then()
-                .header(HttpHeaderRequestConstant.CONTENT_TYPE,
-                        HttpHeaderValueConstant.CONTENT_TYPE_VALUE)
-                .header(HttpHeaderRequestConstant.SERVER,
-                        HttpHeaderValueConstant.SERVER_VALUE)
-                .header(HttpHeaderRequestConstant.X_CONTENT_TYPE_OPTIONS,
-                        HttpHeaderValueConstant.X_CONTENT_TYPE_OPTIONS_VALUE);
+                .header(HttpHeaderRequestConstants.CONTENT_TYPE,
+                        HttpHeaderValueConstants.CONTENT_TYPE_VALUE)
+                .header(HttpHeaderRequestConstants.SERVER,
+                        HttpHeaderValueConstants.SERVER_VALUE)
+                .header(HttpHeaderRequestConstants.X_CONTENT_TYPE_OPTIONS,
+                        HttpHeaderValueConstants.X_CONTENT_TYPE_OPTIONS_VALUE);
     }
 
     @When("a GET request is sent to the wrong user endpoint")

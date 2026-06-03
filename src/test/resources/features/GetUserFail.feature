@@ -1,4 +1,4 @@
-Feature: Negative Get User API Tests
+Feature: Fail Get User API Tests
 
   Scenario Outline: Case-N01 Invalid user requests should return 404
     Given a valid user id "<id>" is provided

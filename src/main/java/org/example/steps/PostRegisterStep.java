@@ -6,8 +6,8 @@ import org.example.models.registermdl.RegisterResponseModel;
 import org.example.models.registermdl.response.Response_Meta;
 import org.example.models.registermdl.response._metaCta._MetaCta;
 import org.example.services.RegisterService;
-import org.example.utils.constants.HttpHeaderRequestConstant;
-import org.example.utils.constants.HttpHeaderValueConstant;
+import org.example.utils.constants.HttpHeaderRequestConstants;
+import org.example.utils.constants.HttpHeaderValueConstants;
 import org.example.utils.TestContext;
 import org.example.utils.constants.RegisterResponseConstants;
 import org.junit.Assert;
@@ -16,9 +16,11 @@ import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInC
 import static org.hamcrest.core.StringContains.containsString;
 import static org.junit.Assert.assertNotNull;
 
-public class PostRegisterStep {
-    TestContext context;
-    public PostRegisterStep(TestContext context){this.context=context;}
+public class PostRegisterStep extends BaseSteps {
+
+    public PostRegisterStep(TestContext context) {
+        super(context);
+    }
 
     @Given("user send register request with {string} and {string}")
     public void userSendRegisterRequestWithAnd(String email, String password) {
@@ -47,9 +49,9 @@ public class PostRegisterStep {
     public void theResponseRegisterHeadersShouldBeValid() {
         context.getResponse()
                 .then()
-                .header(HttpHeaderRequestConstant.CONTENT_TYPE, containsString(HttpHeaderValueConstant.CONTENT_TYPE_VALUE))
-                .header(HttpHeaderRequestConstant.SERVER, HttpHeaderValueConstant.SERVER_VALUE)
-                .header(HttpHeaderRequestConstant.X_CONTENT_TYPE_OPTIONS, HttpHeaderValueConstant.X_CONTENT_TYPE_OPTIONS_VALUE);
+                .header(HttpHeaderRequestConstants.CONTENT_TYPE, containsString(HttpHeaderValueConstants.CONTENT_TYPE_VALUE))
+                .header(HttpHeaderRequestConstants.SERVER, HttpHeaderValueConstants.SERVER_VALUE)
+                .header(HttpHeaderRequestConstants.X_CONTENT_TYPE_OPTIONS, HttpHeaderValueConstants.X_CONTENT_TYPE_OPTIONS_VALUE);
     }
 
     @Then("the response register detail should be valid")

@@ -1,6 +1,6 @@
 package org.example.utils.constants;
 
-public class LoginResponseConstant {
+public class LoginResponseConstants {
 
     public static final String LOGIN_TOKEN_VALUE="QpwL5tke4Pnpja7X4";
 
