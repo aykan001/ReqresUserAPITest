@@ -31,5 +31,7 @@ public class UserService {
     public static ValidatableResponse deleteUserDetail(String id){
         return UserClient.deleteUser(id);
     }
+    public static ValidatableResponse getWrongAuthUserDetail(String id){return UserClient.getWrongAuthUser(id);}
+    public static ValidatableResponse getNoAuthUserDetail(String id){return UserClient.getNoAuthUser(id);}
 
 }
