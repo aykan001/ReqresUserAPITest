@@ -20,6 +20,19 @@ public class BaseClient {
                 .addHeader(HttpHeaderRequestConstants.X_API_KEY, HttpHeaderValueConstants.X_API_KEY_VALUE)
                 .build();
     }
+    protected static RequestSpecification noAuthSpec(){
+        return new RequestSpecBuilder()
+                .setBaseUri(BaseEndpoints.REQRES_ENDPOINT)
+                .setContentType(ContentType.JSON)
+                .build();
+    }
+    protected static RequestSpecification wrongAuthSpec(){
+        return new  RequestSpecBuilder()
+                .setBaseUri(BaseEndpoints.REQRES_ENDPOINT)
+                .setContentType(ContentType.JSON)
+                .addHeader(HttpHeaderRequestConstants.X_API_KEY,HttpHeaderValueConstants.WRONG_X_API_KEY_VALUE)
+                .build();
+    }
 
     public static Response getRequest(String endpoint){
         return given()
@@ -58,6 +71,26 @@ public class BaseClient {
                 .spec(spec())
                 .when()
                 .delete(endpoint)
+                .then()
+                .log().all()
+                .extract()
+                .response();
+    }
+    protected static Response getWrongAuthRequest(String endpoint){
+        return given()
+                .spec(wrongAuthSpec())
+                .when()
+                .get(endpoint)
+                .then()
+                .log().all()
+                .extract()
+                .response();
+    }
+    public static Response getNoAuthRequest(String endpoint){
+        return given()
+                .spec(noAuthSpec())
+                .when()
+                .get(endpoint)
                 .then()
                 .log().all()
                 .extract()
