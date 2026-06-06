@@ -18,4 +18,10 @@ public class UserClient extends BaseClient{
     public static ValidatableResponse getWrongUser(String id){
         return BaseClient.getRequest(UserEndpoints.GET_USER_ENDPOINT+id).then().statusCode(HttpStatus.SC_NOT_FOUND);
     }
+    public static ValidatableResponse getWrongAuthUser(String id){
+        return BaseClient.getWrongAuthRequest(UserEndpoints.GET_USER_ENDPOINT+id).then().statusCode(HttpStatus.SC_FORBIDDEN);
+    }
+    public static ValidatableResponse getNoAuthUser(String id){
+        return BaseClient.getNoAuthRequest(UserEndpoints.GET_USER_ENDPOINT+id).then().statusCode(HttpStatus.SC_UNAUTHORIZED);
+    }
 }
