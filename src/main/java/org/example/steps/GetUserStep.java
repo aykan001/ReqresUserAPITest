@@ -26,7 +26,6 @@ public class GetUserStep extends BaseSteps {
     public void getRequestUserEndpoint() {
 
         String id = context.getUserId();
-
         context.setResponse(
                 UserService.getUserDetail(id)
                         .extract()
@@ -79,6 +78,24 @@ public class GetUserStep extends BaseSteps {
         verifyUserSupport(model);
         verifyUser_Meta(model);
     }
+    @When("a GET request is sent to the wrong auth user endpoint")
+    public void aGETRequestIsSentToTheWrongAuthUserEndpoint() {
+        String id= context.getUserId();
+        context.setResponse(
+                UserService.getWrongAuthUserDetail(id)
+                        .extract()
+                        .response()
+        );
+    }
+    @When("a GET request is sent to the missing auth user endpoint")
+    public void aGetRequestIsSentToTheMissingAuthUserEndpoint(){
+        String id= context.getUserId();
+        context.setResponse(
+                UserService.getNoAuthUserDetail(id)
+                        .extract()
+                        .response()
+        );
+    }
 
     private static void verifyUserData(UserResponseModel model){
         assertNotNull(model.getData());
@@ -108,5 +125,6 @@ public class GetUserStep extends BaseSteps {
         assertNotNull(model.get_meta().getCta().getLabel());
         assertNotNull(model.get_meta().getCta().getUrl());
     }
+
 
 }
