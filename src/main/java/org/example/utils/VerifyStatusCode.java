@@ -34,6 +34,11 @@ public class VerifyStatusCode {
         int actual= context.getResponse().getStatusCode();
         assertEquals(401,actual);
     }
+    @Then("the response status code should be 403")
+    public void theResponseStatusCodeShouldBe() {
+        int actual=context.getResponse().statusCode();
+        assertEquals(403,actual);
+    }
     @Then("the response status code should be 404")
     public void verifyStatusCode404(){
         int actual= context.getResponse().getStatusCode();
@@ -54,4 +59,6 @@ public class VerifyStatusCode {
         int actual= context.getResponse().getStatusCode();
         assertEquals(504,actual);
     }
+
+
 }
